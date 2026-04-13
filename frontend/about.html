@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About FReSH – Our Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black:    #0a0a0a;
+  --ink:      #111827;
+  --ink2:     #1f2937;
+  --muted:    #6b7280;
+  --subtle:   #9ca3af;
+  --border:   #e5e7eb;
+  --surface:  #ffffff;
+  --lift:     #f9fafb;
+  --bg:       #f3f4f6;
+  --green:    #16a34a;
+  --green-lt: #bbf7d0;
+  --green-bg: #f0fdf4;
+  --red:      #dc2626;
+  --blue:     #2563eb;
+  --r:  12px; --r-sm: 8px;
+  --sh:    0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --sh-md: 0 4px 16px rgba(0,0,0,.10), 0 1px 4px rgba(0,0,0,.06);
+  --sh-lg: 0 20px 48px rgba(0,0,0,.18), 0 4px 12px rgba(0,0,0,.08);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg); color: var(--ink);
+  min-height: 100vh;
+}
+
+/* HERO */
+#hero {
+  position: relative; min-height: 500px;
+  background: #060d06; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+#hero::before {
+  content:''; position:absolute; inset:0; z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  opacity:.4; pointer-events:none;
+}
+.hero-content { position:relative; z-index:2; text-align:center; color:#fff; padding:3rem 1rem; }
+.hero-eyebrow { font-size:0.9rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:.75rem; animation:fadeUp .7s ease both; }
+.hero-title {
+  font-family:'Playfair Display', serif; font-size:clamp(3rem,10vw,6rem); font-weight:900;
+  line-height:.95; letter-spacing:-.02em;
+  animation:fadeUp .7s .1s ease both;
+}
+.hero-title .color-green { color: #16a34a; }
+.hero-title .color-blue { color: #2563eb; }
+.hero-title .color-red { color: #dc2626; }
+.hero-sub { font-size:clamp(.9rem,2vw,1.1rem); color:rgba(255,255,255,.7); margin-top:1rem; letter-spacing:.04em; animation:fadeUp .7s .2s ease both; max-width:700px; }
+
+/* HAMBURGER MENU */
+.hamburger {
+  position: absolute; top: 20px; right: 20px; z-index: 50;
+  display: flex; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer;
+}
+.hamburger span {
+  width: 25px; height: 2px; background: #fff;
+  border-radius: 1px; transition: all 0.3s;
+}
+.hamburger:hover span { background: #4ade80; }
+
+.menu-dropdown {
+  position: absolute; top: 60px; right: 20px; z-index: 50;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--sh-lg);
+  min-width: 180px; display: none;
+  overflow: hidden;
+}
+.menu-dropdown.show { display: block; }
+.menu-item {
+  padding: 0.85rem 1.2rem; cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem; font-weight: 600;
+  color: var(--ink); transition: all 0.2s;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item:hover { background: var(--green-bg); color: var(--green); }
+
+/* ABOUT SECTION */
+.about-section {
+  max-width: 1200px; margin: 0 auto; padding: 4rem 1.5rem;
+}
+.about-header {
+  text-align: center; margin-bottom: 3rem;
+}
+.about-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900; margin-bottom: 1rem;
+}
+
+.about-content {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; align-items: center;
+  margin-bottom: 4rem;
+}
+@media (max-width: 1024px) {
+  .about-content { grid-template-columns: 1fr; }
+}
+
+.about-image {
+  position: relative; height: 350px; border-radius: var(--r);
+  overflow: hidden; box-shadow: var(--sh-lg);
+}
+.about-image img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+.about-text {
+  grid-column: 1 / 3;
+  font-size: 1rem; line-height: 1.8;
+  color: var(--ink2);
+}
+.about-text p {
+  margin-bottom: 1.2rem;
+}
+.about-text em {
+  font-style: italic; color: var(--ink);
+  background: rgba(22, 163, 74, 0.08);
+  padding: 0.5rem 0;
+  border-left: 3px solid var(--green);
+  padding-left: 1rem;
+  display: block;
+  margin: 1.5rem 0;
+}
+
+.founder-label {
+  font-weight: 700; color: var(--green);
+  margin-top: 1rem; font-size: 0.9rem;
+}
+
+/* CONTRIBUTORS SECTION */
+.contributors-section {
+  background: var(--lift); padding: 4rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.contributors-header {
+  text-align: center; margin-bottom: 3rem; max-width: 1200px; margin-left: auto; margin-right: auto;
+}
+.contributors-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900; color: var(--ink);
+}
+
+.contributors-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem; max-width: 1200px; margin: 0 auto;
+}
+
+.contributor-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+  box-shadow: var(--sh); transition: all 0.3s;
+}
+.contributor-card:hover { box-shadow: var(--sh-md); transform: translateY(-4px); }
+
+.contributor-image {
+  width: 100%; height: 280px; background: var(--border);
+  overflow: hidden;
+}
+.contributor-image img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+.contributor-info {
+  padding: 1.5rem; text-align: center;
+}
+.contributor-info h4 {
+  font-size: 1.1rem; font-weight: 700;
+  margin-bottom: 0.3rem; color: var(--ink);
+}
+.contributor-role {
+  font-size: 0.85rem; color: var(--green);
+  font-weight: 600; margin-bottom: 0.8rem;
+}
+.contributor-link {
+  display: inline-block;
+  padding: 0.5rem 1rem; border-radius: 20px;
+  background: var(--green-bg); color: var(--green);
+  text-decoration: none; font-weight: 600;
+  font-size: 0.85rem; transition: all 0.2s;
+}
+.contributor-link:hover {
+  background: var(--green); color: #fff;
+}
+
+/* ENTER BUTTON */
+.enter-btn {
+  display: inline-block; padding: 0.8rem 2rem;
+  background: var(--green); color: #fff;
+  border: none; border-radius: var(--r-sm);
+  font-size: 1rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s;
+  text-decoration: none; margin-top: 2rem;
+}
+.enter-btn:hover { background: #15803d; transform: scale(1.05); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hamburger" id="hamburger-about">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="menu-dropdown" id="menu-dropdown-about">
+    <div class="menu-item" onclick="openSignIn()">Sign In</div>
+    <div class="menu-item" onclick="openRegister()">Register</div>
+    <div class="menu-item" onclick="useAnonymously()">Use Anonymously</div>
+  </div>
+  
+  <div class="hero-content">
+    <div class="hero-eyebrow">We Are In Jalandhar!</div>
+    <h1 class="hero-title"><span class="color-green">FR</span><span class="color-blue">e</span><span class="color-red">SH</span></h1>
+    <p class="hero-sub" style="font-size:0.8rem; font-style:italic; font-weight:400; margin-top:0.5rem; color:rgba(255,255,255,.6);">No compromises on your plate</p>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section">
+  <div class="about-header">
+    <h2>Our Story</h2>
+  </div>
+  
+  <div class="about-content">
+    <div class="about-image">
+      <img src="https://i.postimg.cc/crYbV2Dw/sanghamitra.jpg" alt="Sanghamitra Deb - Founder" onerror="this.src='https://via.placeholder.com/300x350?text=Sanghamitra+Deb'">
+      <div class="founder-label">Sanghamitra Deb<br>Founder</div>
+    </div>
+    
+    <div class="about-text">
+      <p>While packaged foods are required to clearly disclose allergens and ingredient information, enabling consumers to make safe and informed choices, online food delivery platforms have not maintained this standard, often leaving users uncertain about the contents of their meals. Recognizing this critical gap, two B.Tech. Food Technology students from Lovely Professional University, Sanghamitra and Randeep, developed an innovative concept that introduces ingredient-level transparency and customization into the digital ordering experience, allowing users to seamlessly filter out allergens, sensitivities, or unwanted ingredients; by leveraging their technical expertise and strong foundation in food science, they aim to redefine online food ordering as a safer, more personalized, and trust-driven system.</p>
+    </div>
+    
+    <div class="about-image">
+      <img src="https://i.postimg.cc/vcJdn5Kp/randeep.jpg" alt="Randeep Singh - Co-Founder" onerror="this.src='https://via.placeholder.com/300x350?text=Randeep+Singh'">
+      <div class="founder-label">Randeep Singh<br>Co-Founder</div>
+    </div>
+  </div>
+  
+  <a href="/" class="enter-btn">Enter FReSH</a>
+</section>
+
+<!-- CONTRIBUTORS SECTION -->
+<section class="contributors-section">
+  <div class="contributors-header">
+    <h3>Our Contributors</h3>
+  </div>
+  
+  <div class="contributors-grid">
+    <!-- Dr. Piyush Kashyap -->
+    <div class="contributor-card">
+      <div class="contributor-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; font-weight: bold;">PK</div>
+      <div class="contributor-info">
+        <h4>Dr. Piyush Kashyap</h4>
+        <div class="contributor-role">Mentor</div>
+        <a href="https://www.linkedin.com/in/piyush-kashyap-841956b9" target="_blank" class="contributor-link">LinkedIn</a>
+      </div>
+    </div>
+    
+    <!-- Subhranil Mandal -->
+    <div class="contributor-card">
+      <div class="contributor-image">
+        <img src="https://i.postimg.cc/Xrtc4YpK/subhranil.jpg" alt="Subhranil Mandal" onerror="this.src='https://via.placeholder.com/280x280?text=Subhranil'">
+      </div>
+      <div class="contributor-info">
+        <h4>Subhranil Mandal</h4>
+        <div class="contributor-role">Data Specialist</div>
+        <a href="https://www.linkedin.com/in/subhranil-mandal" target="_blank" class="contributor-link">LinkedIn</a>
+      </div>
+    </div>
+    
+    <!-- Mahi Sah -->
+    <div class="contributor-card">
+      <div class="contributor-image">
+        <img src="https://i.postimg.cc/nMnKH5cT/mahi.jpg" alt="Mahi Sah" onerror="this.src='https://via.placeholder.com/280x280?text=Mahi+Sah'"">
+      </div>
+      <div class="contributor-info">
+        <h4>Mahi Sah</h4>
+        <div class="contributor-role">Web Planner</div>
+        <a href="https://www.linkedin.com/in/mahi-shah-74a86129a" target="_blank" class="contributor-link">LinkedIn</a>
+      </div>
+    </div>
+    
+    <!-- Akanksha Kumari -->
+    <div class="contributor-card">
+      <div class="contributor-image">
+        <img src="https://i.postimg.cc/G4TG7nq1/akanksha.jpg" alt="Akanksha Kumari" onerror="this.src='https://via.placeholder.com/280x280?text=Akanksha'"">
+      </div>
+      <div class="contributor-info">
+        <h4>Akanksha Kumari</h4>
+        <div class="contributor-role">Graphic Designer</div>
+        <a href="https://www.linkedin.com/in/akanksha-kumari-97a0a52a0" target="_blank" class="contributor-link">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Hamburger menu toggle
+const hamburger = document.getElementById('hamburger-about');
+const dropdown = document.getElementById('menu-dropdown-about');
+
+hamburger.addEventListener('click', () => {
+  dropdown.classList.toggle('show');
+});
+
+document.addEventListener('click', (e) => {
+  if (!hamburger.contains(e.target) && !dropdown.contains(e.target)) {
+    dropdown.classList.remove('show');
+  }
+});
+
+// Auth functions
+function openSignIn() {
+  window.location.href = '/?modal=signin';
+}
+
+function openRegister() {
+  window.location.href = '/?modal=register';
+}
+
+function useAnonymously() {
+  window.location.href = '/';
+}
+</script>
+</body>
+</html>

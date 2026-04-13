@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FReSH – Food Recommendation based on Sensitivities & Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black:    #0a0a0a;
+  --ink:      #111827;
+  --ink2:     #1f2937;
+  --muted:    #6b7280;
+  --subtle:   #9ca3af;
+  --border:   #e5e7eb;
+  --surface:  #ffffff;
+  --lift:     #f9fafb;
+  --bg:       #f3f4f6;
+  --green:    #16a34a;
+  --green-lt: #bbf7d0;
+  --green-bg: #f0fdf4;
+  --red:      #dc2626;
+  --red-lt:   #fecaca;
+  --red-bg:   #fef2f2;
+  --amber:    #d97706;
+  --amber-bg: #fffbeb;
+  --blue:     #2563eb;
+  --blue-bg:  #eff6ff;
+  --purple:   #7c3aed;
+  --purple-bg:#f5f3ff;
+  --r:  12px; --r-sm: 8px;
+  --sh:    0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --sh-md: 0 4px 16px rgba(0,0,0,.10), 0 1px 4px rgba(0,0,0,.06);
+  --sh-lg: 0 20px 48px rgba(0,0,0,.18), 0 4px 12px rgba(0,0,0,.08);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg); color: var(--ink);
+  min-height: 100vh; padding-bottom: 80px;
+}
+@media (min-width: 640px) { body { padding-bottom: 0; } }
+
+/* ── HERO ── */
+#hero {
+  position: relative; min-height: 400px;
+  background: #060d06; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+#hero::before {
+  content:''; position:absolute; inset:0; z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  opacity:.4; pointer-events:none;
+}
+#hero::after {
+  content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%);
+  width:600px; height:600px;
+  background:radial-gradient(ellipse, rgba(22,163,74,.25) 0%, transparent 70%);
+  z-index:1; pointer-events:none;
+}
+#hero-img, #hero-vid {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; opacity:.35; display:none; z-index:0;
+}
+.hero-content { position:relative; z-index:2; text-align:center; color:#fff; padding:2rem 1rem 1.5rem; }
+.hero-eyebrow { font-size:1.00rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:.75rem; animation:fadeUp .7s ease both; }
+.hero-title {
+  font-family:'Playfair Display', serif; font-size:clamp(5rem,14vw,9rem); font-weight:900;
+  line-height:.95; letter-spacing:-.02em;
+  animation:fadeUp .7s .1s ease both;
+}
+.hero-title .color-green { color: #16a34a; }
+.hero-title .color-blue { color: #2563eb; }
+.hero-title .color-red { color: #dc2626; }
+.hero-sub { font-size:clamp(.78rem,2vw,.92rem); color:rgba(255,255,255,.55); margin-top:.8rem; letter-spacing:.04em; animation:fadeUp .7s .2s ease both; }
+.hero-stats { display:flex; gap:2rem; justify-content:center; margin-top:1.5rem; animation:fadeUp .7s .3s ease both; }
+.hero-stat { text-align:center; }
+.hero-stat strong { display:block; font-size:1.5rem; font-weight:700; color:#4ade80; font-family:'Playfair Display',serif; }
+.hero-stat span { font-size:.7rem; color:rgba(255,255,255,.4); text-transform:uppercase; letter-spacing:.1em; }
+.hero-upload-btn {
+  display:none;
+  position:absolute; bottom:14px; right:14px; z-index:3;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.7); padding:.38rem .85rem; border-radius:20px;
+  font-size:.73rem; cursor:pointer; backdrop-filter:blur(10px);
+  transition:all .2s; font-family:inherit;
+}
+.hero-upload-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
+#hero-file-input { display:none; }
+
+/* AUTH BUTTON IN HERO */
+.hero-auth {
+  position:absolute; top:14px; right:14px; z-index:10;
+  display:flex; align-items:center; gap:.5rem;
+}
+.hero-auth-btn {
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
+  color:#fff; padding:.38rem .85rem; border-radius:20px;
+  font-size:.78rem; font-weight:600; cursor:pointer;
+  backdrop-filter:blur(10px); transition:all .2s; font-family:inherit;
+}
+.hero-auth-btn:hover { background:rgba(255,255,255,.22); }
+.hero-auth-btn.green { background:rgba(22,163,74,.5); border-color:rgba(22,163,74,.7); }
+#user-badge {
+  background:rgba(22,163,74,.25); border:1px solid rgba(22,163,74,.5);
+  color:#4ade80; padding:.38rem .85rem; border-radius:20px;
+  font-size:.78rem; font-weight:600; display:none;
+}
+
+/* ── HAMBURGER MENU ── */
+.hamburger {
+  position:absolute; top:14px; left:14px; z-index:10;
+  display:flex; flex-direction:column; gap:5px;
+  background:none; border:none; cursor:pointer;
+}
+.hamburger span {
+  width:25px; height:2px; background:#fff;
+  border-radius:1px; transition:all .3s;
+}
+.hamburger:hover span { background:#4ade80; }
+
+.menu-dropdown {
+  position:absolute; top:60px; left:14px; z-index:10;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r); box-shadow:var(--sh-lg);
+  min-width:180px; display:none;
+  overflow:hidden;
+}
+.menu-dropdown.show { display:block; }
+.menu-item {
+  padding:.85rem 1.2rem; cursor:pointer;
+  border-bottom:1px solid var(--border);
+  font-size:.9rem; font-weight:600;
+  color:var(--ink); transition:all .2s;
+}
+.menu-item:last-child { border-bottom:none; }
+.menu-item:hover { background:var(--green-bg); color:var(--green); }
+
+/* ── LOCATION BAR ── */
+.loc-bar { background:linear-gradient(90deg,var(--amber) 0%,#f59e0b 100%); color:#fff; text-align:center; padding:.55rem 1rem; font-weight:700; font-size:.88rem; }
+
+/* ── MODAL BACKDROP ── */
+.modal-bg {
+  display:none; position:fixed; inset:0; z-index:500;
+  background:rgba(10,10,10,.7); backdrop-filter:blur(6px);
+  align-items:center; justify-content:center; padding:1rem;
+}
+.modal-bg.show { display:flex; }
+.modal {
+  background:var(--surface); border-radius:16px;
+  width:100%; max-width:420px;
+  box-shadow:var(--sh-lg);
+  animation:scaleIn .22s ease both;
+  overflow:hidden;
+}
+@keyframes scaleIn { from { transform:scale(.94); opacity:0; } to { transform:scale(1); opacity:1; } }
+.modal-header {
+  padding:1.5rem 1.5rem .25rem;
+  font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700;
+}
+.modal-sub { padding:.3rem 1.5rem .75rem; font-size:.84rem; color:var(--muted); }
+.modal-body { padding:.5rem 1.5rem 1.5rem; }
+.modal-tabs { display:flex; border-bottom:1px solid var(--border); margin-bottom:1.25rem; }
+.modal-tab { flex:1; padding:.65rem; text-align:center; font-size:.88rem; font-weight:600; cursor:pointer; color:var(--muted); border-bottom:2px solid transparent; transition:all .15s; }
+.modal-tab.on { color:var(--green); border-bottom-color:var(--green); }
+.modal-field { margin-bottom:.9rem; }
+.modal-field label { display:block; font-size:.73rem; font-weight:700; color:var(--muted); margin-bottom:.4rem; text-transform:uppercase; letter-spacing:.06em; }
+.modal-field input { width:100%; padding:.6rem .75rem; border:1.5px solid var(--border); border-radius:var(--r-sm); font-size:.9rem; font-family:inherit; outline:none; transition:border-color .15s; }
+.modal-field input:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(22,163,74,.12); }
+.modal-err { font-size:.8rem; color:var(--red); margin-bottom:.75rem; display:none; padding:.5rem .75rem; background:var(--red-bg); border-radius:6px; }
+.modal-ok  { font-size:.8rem; color:var(--green); margin-bottom:.75rem; display:none; padding:.5rem .75rem; background:var(--green-bg); border-radius:6px; }
+.modal-close { position:absolute; top:14px; right:16px; background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--muted); }
+
+/* GOOGLE PLACES SETTINGS */
+.settings-row { background:var(--lift); border:1px solid var(--border); border-radius:var(--r); padding:.85rem 1rem; margin-bottom:1rem; display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+.settings-row label { font-size:.73rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; white-space:nowrap; }
+.settings-row input { flex:1; min-width:200px; padding:.45rem .7rem; border:1.5px solid var(--border); border-radius:6px; font-size:.82rem; font-family:inherit; outline:none; }
+.settings-row input:focus { border-color:var(--blue); }
+
+/* ── TABS ── */
+.tab-bar { background:var(--surface); border-bottom:1px solid var(--border); display:none; overflow-x:auto; position:sticky; top:0; z-index:50; }
+@media (min-width:640px) { .tab-bar { display:flex; } }
+.tab-item { padding:.9rem 1.4rem; font-size:.84rem; font-weight:600; cursor:pointer; white-space:nowrap; color:var(--muted); border-bottom:2px solid transparent; transition:all .15s; }
+.tab-item:hover { color:var(--ink); background:var(--lift); }
+.tab-item.on { color:var(--green); border-bottom-color:var(--green); }
+
+/* MOBILE NAV */
+.mobile-nav { position:fixed; bottom:0; left:0; right:0; z-index:100; background:var(--surface); border-top:1px solid var(--border); display:flex; box-shadow:0 -4px 20px rgba(0,0,0,.08); }
+@media (min-width:640px) { .mobile-nav { display:none; } }
+.mob-tab { flex:1; display:flex; flex-direction:column; align-items:center; padding:.55rem .25rem .4rem; cursor:pointer; color:var(--muted); font-size:.6rem; font-weight:600; transition:color .15s; gap:.18rem; }
+.mob-tab .icon { font-size:1.3rem; }
+.mob-tab.on { color:var(--green); }
+
+/* ── PANELS ── */
+.panel { display:none; }
+.panel.on { display:block; }
+.wrap { max-width:1180px; margin:0 auto; padding:1.5rem 1rem; }
+
+/* ── CARD ── */
+.card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:1.25rem; box-shadow:var(--sh); }
+.card-head { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; margin-bottom:1rem; display:flex; align-items:center; gap:.5rem; }
+
+/* ── PROFILE BAR ── */
+.profile-bar { background:linear-gradient(90deg,#f0fdf4,#fff); border:1px solid #bbf7d0; border-radius:var(--r); padding:.75rem 1rem; margin-bottom:1rem; display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+.pb-name { font-weight:700; font-size:.88rem; color:var(--green); flex:1; min-width:120px; }
+.pb-info { font-size:.78rem; color:var(--muted); }
+.pb-actions { display:flex; gap:.4rem; margin-left:auto; }
+
+/* ── FIELDS ── */
+.field { margin-bottom:1rem; }
+.field label { display:block; font-size:.72rem; font-weight:700; color:var(--muted); margin-bottom:.45rem; text-transform:uppercase; letter-spacing:.07em; }
+input[type=text], select, textarea { width:100%; padding:.52rem .75rem; border:1.5px solid var(--border); border-radius:var(--r-sm); font-size:.88rem; font-family:inherit; outline:none; background:var(--surface); color:var(--ink); transition:border-color .15s, box-shadow .15s; }
+input[type=text]:focus, select:focus, textarea:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(22,163,74,.12); }
+textarea { resize:vertical; min-height:72px; }
+
+/* ── CHIPS ── */
+.chips { display:flex; flex-wrap:wrap; gap:.35rem; }
+.chip { padding:.28rem .75rem; border-radius:20px; border:1.5px solid var(--border); font-size:.77rem; font-weight:600; cursor:pointer; transition:all .12s; background:var(--surface); color:var(--ink2); user-select:none; }
+.chip:hover { border-color:var(--green); color:var(--green); }
+.chip.on { color:#fff; border-color:transparent; }
+.chip.allergy.on  { background:var(--purple); }
+.chip.medical.on  { background:var(--blue); }
+.chip.religious.on { background:var(--amber); }
+
+/* ── BUTTONS ── */
+.btn { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem 1.1rem; border-radius:var(--r-sm); font-size:.86rem; font-weight:700; cursor:pointer; border:none; transition:filter .15s, transform .1s; font-family:inherit; white-space:nowrap; }
+.btn:active { transform:scale(.96); }
+.btn-primary { background:var(--green); color:#fff; width:100%; justify-content:center; padding:.7rem; font-size:.92rem; box-shadow:0 2px 8px rgba(22,163,74,.3); }
+.btn-primary:hover { filter:brightness(1.1); }
+.btn-sm { padding:.32rem .75rem; font-size:.78rem; border-radius:6px; }
+.btn-outline { background:var(--surface); color:var(--ink); border:1.5px solid var(--border); }
+.btn-outline:hover { border-color:var(--green); color:var(--green); background:var(--green-bg); }
+.btn-save  { background:var(--green-bg); color:var(--green); border:1.5px solid var(--green-lt); }
+.btn-save:hover { background:var(--green-lt); }
+.btn-clear { background:var(--red-bg); color:var(--red); border:1.5px solid var(--red-lt); }
+.btn-clear:hover { background:var(--red-lt); }
+.btn-danger { background:var(--red); color:#fff; }
+
+/* ── TWO-COL ── */
+.two-col { display:grid; grid-template-columns:300px 1fr; gap:1.25rem; align-items:start; }
+@media (max-width:768px) { .two-col { grid-template-columns:1fr; } }
+
+/* ── STATS ROW ── */
+.stats-row { background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:.85rem 1.25rem; display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center; margin-bottom:1rem; box-shadow:var(--sh); }
+.stat { font-size:.84rem; display:flex; align-items:baseline; gap:.3rem; }
+.stat strong { font-family:'Playfair Display',serif; font-size:1.4rem; }
+.stat.g strong { color:var(--green); }
+.stat.r strong { color:var(--red); }
+.kw-wrap { margin-left:auto; font-size:.74rem; color:var(--red); max-width:360px; line-height:1.5; }
+
+/* ── DISH RESULTS ── */
+.res-cols { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+@media (max-width:560px) { .res-cols { grid-template-columns:1fr; } }
+.res-head { padding:.55rem 1rem; border-radius:var(--r-sm); font-weight:700; font-size:.86rem; display:flex; justify-content:space-between; align-items:center; margin-bottom:.65rem; }
+.res-head.safe    { background:var(--green-bg); color:var(--green); border:1px solid var(--green-lt); }
+.res-head.blocked { background:var(--red-bg);   color:var(--red);   border:1px solid var(--red-lt); }
+.dish-scroll { max-height:520px; overflow-y:auto; padding-right:3px; }
+.dish-scroll::-webkit-scrollbar { width:3px; }
+.dish-scroll::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+
+/* ── DISH CARD ── */
+.dish-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm); padding:.7rem .9rem; margin-bottom:.5rem; border-left:3px solid transparent; transition:box-shadow .15s, transform .15s; animation:fadeUp .25s ease both; }
+.dish-card:hover { box-shadow:var(--sh-md); transform:translateX(2px); }
+.dish-card.safe    { border-left-color:var(--green); }
+.dish-card.blocked { border-left-color:var(--red); }
+.dc-top { display:flex; justify-content:space-between; align-items:flex-start; gap:.4rem; }
+.dc-name { font-weight:700; font-size:.88rem; line-height:1.3; }
+.cat-badge { display:inline-flex; align-items:center; gap:.2rem; padding:.12rem .5rem; border-radius:20px; font-size:.68rem; font-weight:700; white-space:nowrap; }
+.cat-north   { background:#fef3c7; color:#92400e; }
+.cat-south   { background:#d1fae5; color:#065f46; }
+.cat-bev     { background:#dbeafe; color:#1e40af; }
+.cat-dessert { background:#fce7f3; color:#9d174d; }
+.cat-other   { background:var(--lift); color:var(--muted); }
+.dc-rest { font-size:.74rem; color:var(--muted); margin-top:.2rem; }
+.dc-ingr { font-size:.7rem; color:var(--subtle); margin-top:.28rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dc-block-reason { display:inline-flex; align-items:center; gap:.25rem; font-size:.69rem; background:var(--red-bg); color:var(--red); border-radius:4px; padding:.1rem .45rem; margin-top:.28rem; font-weight:600; }
+
+/* ── SKELETON ── */
+.skel { background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%); background-size:200% 100%; animation:shimmer 1.4s infinite; border-radius:6px; }
+@keyframes shimmer { to { background-position:-200% 0; } }
+.skel-dish { height:72px; margin-bottom:.5rem; border-radius:var(--r-sm); }
+
+/* ── RESTAURANT PHOTO CARD ── */
+.rest-photo-card {
+  position:relative; border-radius:var(--r-sm); overflow:hidden;
+  aspect-ratio:16/9; background:var(--lift); border:1px solid var(--border);
+  margin-bottom:.65rem;
+}
+.rest-photo-card img { width:100%; height:100%; object-fit:cover; display:block; }
+.rest-photo-card .photo-placeholder {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:.4rem;
+  color:var(--subtle); font-size:.8rem;
+}
+.rest-photo-card .photo-placeholder .icon { font-size:2rem; }
+.rest-photo-attr { font-size:.65rem; color:var(--subtle); text-align:right; margin-top:.2rem; }
+
+/* ── DISCOVER TABLE ── */
+.disc-table { width:100%; border-collapse:collapse; font-size:.84rem; }
+.disc-table th { text-align:left; padding:.55rem .75rem; border-bottom:2px solid var(--border); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+.disc-table td { padding:.6rem .75rem; border-bottom:1px solid var(--border); vertical-align:middle; }
+.disc-table tr:hover td { background:var(--lift); }
+.pct-track { background:var(--border); border-radius:4px; height:6px; width:100px; display:inline-block; vertical-align:middle; overflow:hidden; }
+.pct-fill { height:100%; border-radius:4px; }
+.pct-fill.hi  { background:var(--green); }
+.pct-fill.mid { background:var(--amber); }
+.pct-fill.lo  { background:var(--red); }
+.fit-badge { display:inline-flex; align-items:center; gap:.25rem; padding:.2rem .6rem; border-radius:20px; font-size:.75rem; font-weight:700; }
+.fit-hi  { background:var(--green-bg); color:var(--green); border:1px solid var(--green-lt); }
+.fit-mid { background:var(--amber-bg); color:var(--amber); border:1px solid #fcd34d; }
+.fit-lo  { background:var(--red-bg);   color:var(--red);   border:1px solid var(--red-lt); }
+.disc-thumb { width:42px; height:42px; object-fit:cover; border-radius:6px; border:1px solid var(--border); vertical-align:middle; }
+.disc-thumb-ph { width:42px; height:42px; background:var(--lift); border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:1.2rem; border:1px solid var(--border); }
+
+/* ── STARS ── */
+.stars { display:flex; gap:.2rem; }
+.star { font-size:1.6rem; cursor:pointer; color:var(--border); transition:color .1s, transform .1s; }
+.star:hover { transform:scale(1.15); }
+.star.lit { color:#f59e0b; }
+
+/* ── REVIEW CARD ── */
+.rv-card { border:1px solid var(--border); border-radius:var(--r-sm); padding:.9rem; margin-bottom:.65rem; }
+.rv-top { display:flex; justify-content:space-between; font-size:.78rem; color:var(--muted); margin-bottom:.25rem; }
+.rv-stars { color:#f59e0b; font-size:.88rem; margin-bottom:.25rem; }
+.rv-body { font-size:.86rem; line-height:1.5; }
+.rv-symptom { display:inline-block; margin-top:.35rem; font-size:.72rem; background:var(--red-bg); color:var(--red); padding:.1rem .45rem; border-radius:4px; }
+
+/* ── COMMUNITY ── */
+.post-card { border:1px solid var(--border); border-radius:var(--r); padding:1rem; margin-bottom:.85rem; animation:fadeUp .3s ease both; }
+.post-meta { display:flex; align-items:center; gap:.55rem; margin-bottom:.6rem; }
+.avatar { width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.88rem; flex-shrink:0; }
+.post-user { font-weight:700; font-size:.88rem; }
+.post-time { font-size:.73rem; color:var(--muted); margin-left:auto; }
+.tag-pill { font-size:.7rem; padding:.12rem .5rem; border-radius:20px; font-weight:700; }
+.tag-ask     { background:var(--blue-bg);   color:var(--blue); }
+.tag-tip     { background:var(--green-bg);  color:var(--green); }
+.tag-alert   { background:var(--red-bg);    color:var(--red); }
+.tag-general { background:var(--lift); color:var(--muted); border:1px solid var(--border); }
+.post-body { font-size:.9rem; line-height:1.55; }
+.replies { margin-top:.75rem; padding-top:.7rem; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:.45rem; }
+.reply-row { display:flex; gap:.45rem; font-size:.82rem; }
+.reply-av { width:24px; height:24px; border-radius:50%; background:var(--purple-bg); color:var(--purple); display:flex; align-items:center; justify-content:center; font-size:.68rem; font-weight:700; flex-shrink:0; }
+.reply-form { display:flex; gap:.4rem; margin-top:.6rem; }
+.reply-form input { flex:1; font-size:.82rem; padding:.38rem .6rem; }
+
+/* ── QR GRID ── */
+.qr-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; }
+.qr-card { border:1px solid var(--border); border-radius:var(--r); padding:1rem; text-align:center; background:var(--surface); transition:box-shadow .15s; }
+.qr-card:hover { box-shadow:var(--sh-md); }
+.qr-card h3 { font-size:.82rem; font-weight:700; margin-bottom:.5rem; line-height:1.3; }
+.qr-card .qr-photo { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:6px; margin-bottom:.5rem; border:1px solid var(--border); background:var(--lift); }
+.qr-card img.qr-img { width:150px; height:150px; border:1px solid var(--border); border-radius:6px; }
+.qr-actions { margin-top:.6rem; display:flex; gap:.35rem; justify-content:center; flex-wrap:wrap; }
+
+/* ── PLACEHOLDER ── */
+.placeholder { text-align:center; padding:3rem 1.5rem; }
+.placeholder .icon { font-size:3.5rem; margin-bottom:1rem; }
+.placeholder h3 { font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:.5rem; }
+.placeholder p  { font-size:.88rem; color:var(--muted); line-height:1.7; }
+
+/* ── LOADING OVERLAY ── */
+#loading-overlay { display:none; position:fixed; inset:0; background:rgba(10,10,10,.65); backdrop-filter:blur(4px); z-index:999; flex-direction:column; align-items:center; justify-content:center; gap:1rem; }
+#loading-overlay.show { display:flex; }
+.spin { width:40px; height:40px; border:3px solid rgba(255,255,255,.15); border-top-color:#4ade80; border-radius:50%; animation:spin .65s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.load-txt { color:rgba(255,255,255,.8); font-size:.9rem; font-weight:600; }
+
+/* ── TOAST ── */
+#toast { position:fixed; bottom:90px; right:16px; z-index:600; background:var(--black); color:#fff; padding:.6rem 1.1rem; border-radius:30px; font-size:.82rem; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,.3); display:none; align-items:center; gap:.5rem; animation:slideUp .3s ease; }
+@media (min-width:640px) { #toast { bottom:24px; } }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideUp  { from { transform:translateY(12px); opacity:0;  } to { transform:translateY(0); opacity:1; } }
+.empty { text-align:center; color:var(--muted); padding:2rem; font-size:.88rem; }
+</style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div id="loading-overlay"><div class="spin"></div><div class="load-txt" id="load-txt">Scanning dishes…</div></div>
+
+<!-- TOAST -->
+<div id="toast"><span id="toast-msg">Done!</span></div>
+
+<!-- AUTH MODAL -->
+<div class="modal-bg" id="auth-modal">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">Welcome to FReSH</div>
+    <div class="modal-sub">Sign in to save your dietary profile across devices.</div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <div class="modal-tab on" id="tab-login" onclick="switchAuthTab('login')">Sign In</div>
+        <div class="modal-tab" id="tab-register" onclick="switchAuthTab('register')">Register</div>
+      </div>
+      <div id="auth-err" class="modal-err"></div>
+      <div id="auth-ok"  class="modal-ok"></div>
+
+      <!-- Login form -->
+      <div id="form-login">
+        <div class="modal-field"><label>Email</label><input type="text" id="li-email" placeholder="you@email.com"></div>
+        <div class="modal-field"><label>Password</label><input type="password" id="li-pass" placeholder="••••••"></div>
+        <button class="btn btn-primary" onclick="doLogin()">Sign In</button>
+      </div>
+
+      <!-- Register form -->
+      <div id="form-register" style="display:none">
+        <div class="modal-field"><label>Name</label><input type="text" id="reg-name" placeholder="Your name"></div>
+        <div class="modal-field"><label>Email</label><input type="text" id="reg-email" placeholder="you@email.com"></div>
+        <div class="modal-field"><label>Password</label><input type="password" id="reg-pass" placeholder="Min. 6 characters"></div>
+        <button class="btn btn-primary" onclick="doRegister()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <img id="hero-img" alt="">
+  <video id="hero-vid" autoplay loop muted playsinline style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.35; z-index:0; display:none;"></video>
+  <script>
+    // Set background food video
+    document.addEventListener('DOMContentLoaded', () => {
+      const vid = document.getElementById('hero-vid');
+      if (vid) {
+        vid.innerHTML = '<source src="/static/hero-video.mp4" type="video/mp4">';
+        vid.style.display = 'block';
+      }
+    });
+  </script>
+  <div class="hero-auth">
+    <div id="user-badge"></div>
+    <button class="hero-auth-btn" id="auth-btn" onclick="openModal()">Sign In</button>
+    <button class="hero-auth-btn btn-danger" id="logout-btn" style="display:none" onclick="doLogout()">Sign Out</button>
+  </div>
+  
+  <!-- HAMBURGER MENU -->
+  <div class="hamburger" id="hamburger-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="menu-dropdown" id="menu-dropdown">
+    <div class="menu-item" onclick="openModal()">Sign In</div>
+    <div class="menu-item" onclick="switchAuthTab('register'); openModal()">Register</div>
+    <div class="menu-item" onclick="goToAbout()">About</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">We Are In Jalandhar!</div>
+    <h1 class="hero-title"><span class="color-green">FR</span><span class="color-blue">e</span><span class="color-red">SH</span> - No Compromises on Your Plate.</h1>
+    <p class="hero-sub">Food Recommendation based on Sensitivities &amp; Health</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>2,868</strong><span>Dishes</span></div>
+      <div class="hero-stat"><strong>52</strong><span>Restaurants</span></div>
+      <div class="hero-stat"><strong>8+</strong><span>Diet filters</span></div>
+    </div>
+  </div>
+  <label class="hero-upload-btn">Upload Banner<input id="hero-file-input" type="file" accept="image/*,video/*" onchange="setBanner(event)"></label>
+</section>
+<div class="loc-bar">Soon to be Available in Amritsar and Chandigarh</div>
+
+<!-- DESKTOP TABS -->
+<nav class="tab-bar">
+  <div class="tab-item on"  onclick="goTab('filter')">Filter Dishes</div>
+  <div class="tab-item"     onclick="goTab('discover')">Discover</div>
+  <div class="tab-item"     onclick="goTab('feedback')">Feedback</div>
+  <div class="tab-item"     onclick="goTab('community')">Community</div>
+  <div class="tab-item"     onclick="goTab('settings')" style="margin-left:auto">Settings</div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav">
+  <div class="mob-tab on"  onclick="goTab('filter')"><div class="icon"></div>Filter</div>
+  <div class="mob-tab"     onclick="goTab('discover')"><div class="icon"></div>Discover</div>
+  <div class="mob-tab"     onclick="goTab('feedback')"><div class="icon"></div>Review</div>
+  <div class="mob-tab"     onclick="goTab('community')"><div class="icon"></div>Community</div>
+  <div class="mob-tab"     onclick="goTab('settings')"><div class="icon"></div>Settings</div>
+</nav>
+
+<!-- ═══════════════ FILTER ═══════════════ -->
+<div class="panel on" id="panel-filter">
+  <div class="wrap">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">Dietary Profile</div>
+        <div class="field"><label>Your Name</label><input type="text" id="profile-name" placeholder="e.g. Piyush Kashyap" maxlength="30"></div>
+        <div class="field"><label>Allergies &amp; Intolerances</label><div class="chips" id="allergy-chips"></div></div>
+        <div class="field"><label>Medical / Lifestyle Diet</label><div class="chips" id="medical-chips"></div></div>
+        <div class="field"><label>Religious Preference</label><div class="chips" id="religious-chips"></div></div>
+        <div class="field"><label>Personal Dislikes</label><input type="text" id="dislikes" placeholder="e.g. mushroom, bitter gourd"></div>
+        <div class="field"><label>Filter by Restaurant (optional)</label><input type="text" id="rest-filter" list="rest-dl" placeholder="Any restaurant…"><datalist id="rest-dl"></datalist></div>
+        <button class="btn btn-primary" onclick="runFilter()">Find Safe Dishes</button>
+      </div>
+      <div>
+        <div class="stats-row" id="stats-row" style="display:none">
+          <div class="stat">Total <strong id="s-total">0</strong></div>
+          <div class="stat g"><strong id="s-safe">0</strong> safe</div>
+          <div class="stat r"><strong id="s-blocked">0</strong> blocked</div>
+          <div class="kw-wrap" id="s-kw"></div>
+        </div>
+        <div id="results-box" style="display:none">
+          <div class="res-cols">
+            <div>
+              <div class="res-head safe">SAFE TO EAT <span id="safe-cnt"></span></div>
+              <div class="dish-scroll" id="safe-list"></div>
+            </div>
+            <div>
+              <div class="res-head blocked">BLOCKED <span id="blocked-cnt"></span></div>
+              <div class="dish-scroll" id="blocked-list"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card placeholder" id="filter-ph">
+          <h3>Your personalised menu awaits</h3>
+          <p>Pick your dietary preferences and FReSH will scan all <strong>2,868 dishes</strong> from <strong>52 Jalandhar restaurants</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ DISCOVER ═══════════════ -->
+<div class="panel" id="panel-discover">
+  <div class="wrap">
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-head">Discover Restaurants by Dietary Fit</div>
+      <p style="font-size:.86rem;color:var(--muted);margin-bottom:1rem">Rank all 52 restaurants by how safe their menus are for your profile.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem 1.5rem">
+        <div class="field" style="flex:1;min-width:180px;margin:0"><label>Allergies</label><div class="chips" id="disc-allergy"></div></div>
+        <div class="field" style="flex:1;min-width:180px;margin:0"><label>Medical</label><div class="chips" id="disc-medical"></div></div>
+        <div class="field" style="flex:1;min-width:180px;margin:0"><label>Religious</label><div class="chips" id="disc-religious"></div></div>
+      </div>
+      <button class="btn btn-primary" style="width:auto;margin-top:.9rem" onclick="runDiscover()">Rank Restaurants</button>
+    </div>
+    <div class="card" id="disc-out" style="display:none">
+      <div class="card-head">Results</div>
+      <div style="overflow-x:auto"><table class="disc-table"><thead><tr><th>#</th><th>Photo</th><th>Restaurant</th><th>Safe / Total</th><th>Fit</th><th>Score</th></tr></thead><tbody id="disc-tbody"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FEEDBACK ═══════════════ -->
+<div class="panel" id="panel-feedback">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+      <div class="card">
+        <div class="card-head">Leave a Review</div>
+        <div class="field"><label>Restaurant</label><input type="text" id="fb-rest" list="fb-dl" placeholder="Select…"><datalist id="fb-dl"></datalist></div>
+        <div class="field"><label>Dish</label><input type="text" id="fb-dish" placeholder="Which dish?"></div>
+        <div class="field"><label>Rating</label><div class="stars" id="stars"><span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span></div></div>
+        <div class="field"><label>Review</label><textarea id="fb-review" placeholder="How was it?"></textarea></div>
+        <div class="field"><label>Symptoms (optional)</label><textarea id="fb-symptoms" placeholder="E.g. felt bloated…" style="min-height:50px"></textarea></div>
+        <button class="btn btn-primary" onclick="submitFeedback()">Submit Review</button>
+        <div id="fb-ok" style="display:none;margin-top:.6rem;font-size:.84rem;color:var(--green);font-weight:600">Review saved!</div>
+      </div>
+      <div class="card">
+        <div class="card-head">View Reviews</div>
+        <div style="display:flex;gap:.5rem;margin-bottom:.75rem">
+          <input type="text" id="fb-view" list="fb-dl2" placeholder="Restaurant name…"><datalist id="fb-dl2"></datalist>
+          <button class="btn btn-outline btn-sm" onclick="loadReviews()" style="white-space:nowrap">Load</button>
+        </div>
+        <!-- Photo for selected restaurant -->
+        <div id="fb-rest-photo-wrap" style="display:none;margin-bottom:.75rem">
+          <div class="rest-photo-card"><img id="fb-rest-photo" src="" alt=""><div class="photo-placeholder"><div class="icon">🏠</div><div>No photo</div></div></div>
+          <div class="photo-attr" id="fb-photo-attr"></div>
+        </div>
+        <div id="rv-summary" style="display:none;background:var(--lift);border:1px solid var(--border);border-radius:6px;padding:.6rem .8rem;font-size:.84rem;margin-bottom:.75rem">
+          <strong id="rv-avg-stars"></strong> &nbsp;·&nbsp; <span id="rv-count"></span> reviews
+        </div>
+        <div id="rv-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ COMMUNITY ═══════════════ -->
+<div class="panel" id="panel-community">
+  <div class="wrap">
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-head">FReSH Community</div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+        <div class="field" style="flex:2;min-width:180px;margin:0"><label>Your Name</label><input type="text" id="com-user" placeholder="e.g. Priya K." maxlength="30"></div>
+        <div class="field" style="flex:1;min-width:110px;margin:0"><label>Tag</label><select id="com-tag"><option value="ask">Ask</option><option value="tip">Tip</option><option value="alert">Alert</option><option value="general">General</option></select></div>
+      </div>
+      <div class="field" style="margin-top:.75rem"><label>Message</label><textarea id="com-msg" placeholder="'Anyone know where to get the best lactose-free kheer in Jalandhar?'" style="min-height:80px"></textarea></div>
+      <button class="btn btn-primary" style="width:auto" onclick="submitPost()">Post</button>
+    </div>
+    <div id="posts-feed"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ SETTINGS ═══════════════ -->
+<div class="panel" id="panel-settings">
+  <div class="wrap" style="max-width:580px">
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-head">Settings</div>
+
+      <div style="margin-bottom:1.5rem">
+        <div style="font-weight:700;font-size:.92rem;margin-bottom:.5rem">Google Places API Key</div>
+        <p style="font-size:.84rem;color:var(--muted);margin-bottom:.75rem">
+          Enables real restaurant photos in Discover, Feedback and QR tabs.<br>
+          Get a free key at <a href="https://console.cloud.google.com/" target="_blank" style="color:var(--blue)">Google Cloud Console</a> → Enable "Places API (New)".
+        </p>
+        <div style="display:flex;gap:.5rem">
+          <input type="text" id="gp-key-input" placeholder="AIzaSy…" style="flex:1">
+          <button class="btn btn-save btn-sm" onclick="saveApiKey()">Save Key</button>
+          <button class="btn btn-clear btn-sm" onclick="clearApiKey()">Clear</button>
+        </div>
+        <div id="gp-status" style="margin-top:.5rem;font-size:.8rem;color:var(--muted)"></div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin-bottom:1.5rem">
+
+      <div>
+        <div style="font-weight:700;font-size:.92rem;margin-bottom:.5rem">Account</div>
+        <div id="settings-account">
+          <p style="font-size:.84rem;color:var(--muted);margin-bottom:.75rem">Sign in to sync your dietary profile across devices.</p>
+          <button class="btn btn-primary" style="width:auto" onclick="openModal()">Sign In / Register</button>
+        </div>
+        <div id="settings-account-loggedin" style="display:none">
+          <div style="font-size:.88rem;margin-bottom:.75rem">Signed in as <strong id="settings-username"></strong></div>
+          <button class="btn btn-danger btn-sm" onclick="doLogout()">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+<script>
+const PROFILE_KEY = 'fresh_profile_v1';
+const GPLACES_KEY = 'fresh_gplaces_key';
+let allRestaurants = [], filterOptions = {}, starRating = 0;
+let currentUser = null;
+// photo cache: restaurantName -> {photoUrl, attribution}
+const photoCache = {};
+
+/* ── INIT ── */
+async function init() {
+  const [optsRes, restRes] = await Promise.all([fetch('/api/options'), fetch('/api/restaurants')]);
+  filterOptions  = await optsRes.json();
+  allRestaurants = await restRes.json();
+
+  makeChips('allergy-chips',  filterOptions.allergies, 'allergy');
+  makeChips('medical-chips',  filterOptions.medical,   'medical');
+  makeChips('religious-chips',filterOptions.religious, 'religious');
+  makeChips('disc-allergy',   filterOptions.allergies, 'allergy');
+  makeChips('disc-medical',   filterOptions.medical,   'medical');
+  makeChips('disc-religious', filterOptions.religious, 'religious');
+
+  ['rest-dl','fb-dl','fb-dl2'].forEach(id => fillDatalist(id, allRestaurants));
+
+  document.querySelectorAll('.star').forEach(s => {
+    s.onclick = () => { starRating = +s.dataset.v; renderStars(); };
+  });
+
+  // restore API key
+  const savedKey = localStorage.getItem(GPLACES_KEY);
+  if (savedKey) document.getElementById('gp-key-input').value = savedKey;
+
+  await checkLoginState();
+  loadProfile();
+  loadPosts();
+
+  // pre-fill restaurant from URL
+  const rest = new URLSearchParams(window.location.search).get('restaurant');
+  if (rest) document.getElementById('rest-filter').value = rest;
+}
+
+/* ── AUTH ── */
+function openModal() { document.getElementById('auth-modal').classList.add('show'); }
+function closeModal() { document.getElementById('auth-modal').classList.remove('show'); }
+document.getElementById('auth-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+function switchAuthTab(tab) {
+  document.getElementById('form-login').style.display    = tab === 'login' ? '' : 'none';
+  document.getElementById('form-register').style.display = tab === 'register' ? '' : 'none';
+  document.getElementById('tab-login').classList.toggle('on', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('on', tab === 'register');
+  clearAuthMsg();
+}
+
+function clearAuthMsg() {
+  ['auth-err','auth-ok'].forEach(id => { const el = document.getElementById(id); el.style.display='none'; el.textContent=''; });
+}
+
+function showAuthErr(msg) { const e = document.getElementById('auth-err'); e.textContent = msg; e.style.display = 'block'; }
+function showAuthOk(msg)  { const e = document.getElementById('auth-ok');  e.textContent = msg; e.style.display = 'block'; }
+
+async function doLogin() {
+  clearAuthMsg();
+  const email = document.getElementById('li-email').value.trim();
+  const pass  = document.getElementById('li-pass').value;
+  if (!email || !pass) { showAuthErr('Please fill all fields.'); return; }
+  const r    = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email, password: pass}) });
+  const data = await r.json();
+  if (!data.ok) { showAuthErr(data.error); return; }
+  showAuthOk(`Welcome back, ${data.username}!`);
+  setTimeout(() => { closeModal(); setLoggedIn(data.username); loadServerProfile(); }, 900);
+}
+
+async function doRegister() {
+  clearAuthMsg();
+  const name  = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass  = document.getElementById('reg-pass').value;
+  if (!name || !email || !pass) { showAuthErr('All fields required.'); return; }
+  const r    = await fetch('/api/auth/register', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({username:name, email, password:pass}) });
+  const data = await r.json();
+  if (!data.ok) { showAuthErr(data.error); return; }
+  showAuthOk(`Account created! Welcome, ${data.username}!`);
+  setTimeout(() => { closeModal(); setLoggedIn(data.username); }, 900);
+}
+
+async function doLogout() {
+  await fetch('/api/auth/logout', { method:'POST' });
+  currentUser = null;
+  document.getElementById('user-badge').style.display = 'none';
+  document.getElementById('auth-btn').style.display   = '';
+  document.getElementById('logout-btn').style.display = 'none';
+  document.getElementById('settings-account').style.display = '';
+  document.getElementById('settings-account-loggedin').style.display = 'none';
+  updateProfileBar(null);
+  toast('Signed out');
+}
+
+function setLoggedIn(username) {
+  currentUser = username;
+  document.getElementById('user-badge').textContent   = username;
+  document.getElementById('user-badge').style.display = '';
+  document.getElementById('auth-btn').style.display   = 'none';
+  document.getElementById('logout-btn').style.display = '';
+  document.getElementById('settings-username').textContent = username;
+  document.getElementById('settings-account').style.display           = 'none';
+  document.getElementById('settings-account-loggedin').style.display  = '';
+  document.getElementById('profile-name').value = username;
+  document.getElementById('com-user').value = username;
+  toast(`Signed in as ${username}`);
+}
+
+async function checkLoginState() {
+  const r    = await fetch('/api/auth/me');
+  const data = await r.json();
+  if (data.loggedIn) setLoggedIn(data.username);
+}
+
+/* ── PROFILE SAVE / LOAD ── */
+async function saveProfile() {
+  const profile = {
+    name:      document.getElementById('profile-name').value.trim() || 'My Profile',
+    allergies: getActive('allergy-chips'),
+    medical:   getActive('medical-chips'),
+    religious: getActive('religious-chips'),
+    dislikes:  document.getElementById('dislikes').value.trim(),
+    savedAt:   new Date().toLocaleDateString('en-IN', {day:'numeric',month:'short',year:'numeric'}),
+  };
+  // Save to server if logged in
+  if (currentUser) {
+    await fetch('/api/profile', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(profile) });
+    toast('Profile saved to your account!');
+  } else {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    toast('Profile saved locally');
+  }
+  updateProfileBar(profile);
+}
+
+async function loadServerProfile() {
+  const r    = await fetch('/api/profile');
+  const data = await r.json();
+  if (!data.name) return;
+  applyProfile(data);
+  updateProfileBar(data);
+}
+
+function loadProfile() {
+  const raw = localStorage.getItem(PROFILE_KEY);
+  if (!raw) return;
+  try { const p = JSON.parse(raw); applyProfile(p); updateProfileBar(p); } catch(e) {}
+}
+
+function applyProfile(p) {
+  if (p.name)     document.getElementById('profile-name').value = p.name;
+  if (p.dislikes) document.getElementById('dislikes').value     = p.dislikes;
+  if (p.name)     document.getElementById('com-user').value     = p.name;
+  setActive('allergy-chips',  p.allergies  || []);
+  setActive('medical-chips',  p.medical    || []);
+  setActive('religious-chips',p.religious  || []);
+}
+
+function clearProfile() {
+  localStorage.removeItem(PROFILE_KEY);
+  document.querySelectorAll('#allergy-chips .chip, #medical-chips .chip, #religious-chips .chip').forEach(c => c.classList.remove('on'));
+  document.getElementById('profile-name').value = '';
+  document.getElementById('dislikes').value = '';
+  updateProfileBar(null);
+  toast('Profile cleared');
+}
+
+function updateProfileBar(p) {
+  // Profile bar has been removed, no need to update
+}
+
+/* ── GOOGLE PLACES API KEY ── */
+function saveApiKey() {
+  const key = document.getElementById('gp-key-input').value.trim();
+  if (!key) return;
+  localStorage.setItem(GPLACES_KEY, key);
+  document.getElementById('gp-status').innerHTML = 'API key saved. Photos will load when you visit Discover or Feedback tabs.';
+  toast('Google Places key saved');
+}
+
+function clearApiKey() {
+  localStorage.removeItem(GPLACES_KEY);
+  document.getElementById('gp-key-input').value = '';
+  document.getElementById('gp-status').textContent = 'API key cleared.';
+}
+
+function getApiKey() { return localStorage.getItem(GPLACES_KEY) || ''; }
+
+/* ── GOOGLE PLACES PHOTO FETCH ── */
+async function fetchRestaurantPhoto(restaurantName) {
+  if (photoCache[restaurantName] !== undefined) return photoCache[restaurantName];
+  const apiKey = getApiKey();
+  if (!apiKey) { photoCache[restaurantName] = null; return null; }
+
+  try {
+    // Step 1: Text search to get place_id
+    const searchUrl = `https://places.googleapis.com/v1/places:searchText`;
+    const searchRes = await fetch(searchUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Goog-Api-Key': apiKey,
+        'X-Goog-FieldMask': 'places.id,places.displayName,places.photos',
+      },
+      body: JSON.stringify({ textQuery: `${restaurantName} restaurant Jalandhar Punjab India`, languageCode: 'en' })
+    });
+    const searchData = await searchRes.json();
+    const place = searchData.places?.[0];
+    if (!place || !place.photos?.length) { photoCache[restaurantName] = null; return null; }
+
+    // Step 2: Get photo URI
+    const photoName = place.photos[0].name;
+    const photoUrl  = `https://places.googleapis.com/v1/${photoName}/media?maxHeightPx=400&maxWidthPx=600&key=${apiKey}&skipHttpRedirect=true`;
+    const photoRes  = await fetch(photoUrl);
+    const photoData = await photoRes.json();
+    const result    = { url: photoData.photoUri || null, attr: place.photos[0].authorAttributions?.[0]?.displayName || '' };
+    photoCache[restaurantName] = result;
+    return result;
+  } catch(e) {
+    photoCache[restaurantName] = null;
+    return null;
+  }
+}
+
+async function injectPhoto(restaurantName, imgEl, placeholderEl, attrEl) {
+  if (!getApiKey()) return;
+  const photo = await fetchRestaurantPhoto(restaurantName);
+  if (photo?.url) {
+    imgEl.src = photo.url;
+    imgEl.style.display = 'block';
+    if (placeholderEl) placeholderEl.style.display = 'none';
+    if (attrEl && photo.attr) attrEl.textContent = `📸 ${photo.attr}`;
+  }
+}
+
+/* ── TABS ── */
+function goTab(name) {
+  const names  = ['filter','discover','feedback','community','settings'];
+  const dItems = document.querySelectorAll('.tab-item');
+  const mItems = document.querySelectorAll('.mob-tab');
+  names.forEach((t, i) => {
+    document.getElementById(`panel-${t}`).classList.toggle('on', t === name);
+    dItems[i] && dItems[i].classList.toggle('on', t === name);
+  });
+  // mobile tabs
+  ['filter','discover','feedback','community','settings'].forEach((t, i) => {
+    mItems[i] && mItems[i].classList.toggle('on', t === name);
+  });
+}
+
+/* ── HELPERS ── */
+function makeChips(id, items, cls) {
+  const el = document.getElementById(id);
+  items.forEach(item => {
+    const c = document.createElement('span');
+    c.className = `chip ${cls}`; c.textContent = item; c.dataset.value = item;
+    c.onclick = () => c.classList.toggle('on');
+    el.appendChild(c);
+  });
+}
+function getActive(id) { return [...document.querySelectorAll(`#${id} .chip.on`)].map(c => c.dataset.value); }
+function setActive(id, vals) { document.querySelectorAll(`#${id} .chip`).forEach(c => c.classList.toggle('on', vals.includes(c.dataset.value))); }
+function fillDatalist(id, items) { const dl = document.getElementById(id); items.forEach(r => { const o = document.createElement('option'); o.value = r; dl.appendChild(o); }); }
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function catBadge(cat) {
+  const c = (cat||'').toLowerCase();
+  if (c.includes('north'))   return ['cat-north','North Indian'];
+  if (c.includes('south'))   return ['cat-south','South Indian'];
+  if (c.includes('bev'))     return ['cat-bev','Beverage'];
+  if (c.includes('dessert') || c.includes('sweet')) return ['cat-dessert','Dessert'];
+  return ['cat-other',(cat||'Other')];
+}
+function loading(show, txt='Scanning dishes…') { document.getElementById('load-txt').textContent = txt; document.getElementById('loading-overlay').classList.toggle('show', show); }
+function toast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.style.display = 'flex';
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.style.display='none', 2800);
+}
+function hashColor(str) {
+  const colors = ['#1d4ed8','#0f766e','#7c3aed','#b45309','#be185d','#065f46','#9f1239'];
+  let h = 0; for (let c of str) h = (h*31+c.charCodeAt(0))%colors.length;
+  return colors[h];
+}
+
+/* ── FILTER ── */
+async function runFilter() {
+  document.getElementById('filter-ph').style.display = 'none';
+  document.getElementById('stats-row').style.display = 'none';
+  document.getElementById('results-box').style.display = 'block';
+  document.getElementById('safe-list').innerHTML    = skels(5);
+  document.getElementById('blocked-list').innerHTML = skels(5);
+  const body = {
+    allergies: getActive('allergy-chips'), medical: getActive('medical-chips'),
+    religious: getActive('religious-chips'), dislikes: document.getElementById('dislikes').value,
+    restaurant: document.getElementById('rest-filter').value,
+  };
+  try {
+    const r = await fetch('/api/filter', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    renderFilter(await r.json());
+  } catch(e) { alert('Server error. Is Flask running?'); }
+}
+
+function skels(n) { return Array(n).fill('<div class="skel skel-dish"></div>').join(''); }
+
+function renderFilter({ safe, blocked, stats }) {
+  document.getElementById('s-total').textContent   = stats.total;
+  document.getElementById('s-safe').textContent    = stats.safe;
+  document.getElementById('s-blocked').textContent = stats.blocked;
+  document.getElementById('s-kw').innerHTML = stats.blocked_keywords.length ? `Blocking: <strong>${esc(stats.blocked_keywords.join(', '))}</strong>` : '';
+  document.getElementById('stats-row').style.display = 'flex';
+  document.getElementById('safe-cnt').textContent    = `(${stats.safe})`;
+  document.getElementById('blocked-cnt').textContent = `(${stats.blocked})`;
+  renderDishList('safe-list', safe, 'safe');
+  renderDishList('blocked-list', blocked, 'blocked');
+}
+
+function renderDishList(id, items, cls) {
+  const el = document.getElementById(id);
+  if (!items.length) { el.innerHTML = '<div class="empty">None found</div>'; return; }
+  el.innerHTML = items.map((d, i) => {
+    const [bc, bt] = catBadge(d.category);
+    return `<div class="dish-card ${cls}" style="animation-delay:${Math.min(i*18,300)}ms">
+      <div class="dc-top"><div class="dc-name">${esc(d.dish)}</div><span class="cat-badge ${bc}">${bt}</span></div>
+      <div class="dc-rest">${esc(d.restaurant)}</div>
+      <div class="dc-ingr" title="${esc(d.ingredients)}">${esc(d.ingredients)}</div>
+      ${d.reason ? `<div class="dc-block-reason">${esc(d.reason)}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+/* ── DISCOVER ── */
+async function runDiscover() {
+  loading(true, 'Ranking restaurants…');
+  const body = { allergies: getActive('disc-allergy'), medical: getActive('disc-medical'), religious: getActive('disc-religious') };
+  try {
+    const r = await fetch('/api/discover', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    renderDiscover(await r.json());
+  } catch(e) { alert('Server error.'); }
+  loading(false);
+}
+
+async function renderDiscover(results) {
+  const tbody = document.getElementById('disc-tbody');
+  tbody.innerHTML = results.map((r, i) => {
+    const hi = r.pct>=70, lo = r.pct<40;
+    const fillCls  = hi?'hi':lo?'lo':'mid';
+    const fitCls   = hi?'fit-hi':lo?'fit-lo':'fit-mid';
+    const fitLabel = hi?'Great fit':lo?'Low fit':'Partial';
+    return `<tr data-rest="${esc(r.restaurant)}">
+      <td style="color:var(--muted);font-size:.78rem;font-weight:600">${i+1}</td>
+      <td><div class="disc-thumb-ph" id="dth-${i}"></div></td>
+      <td><strong style="font-size:.86rem">${esc(r.restaurant)}</strong></td>
+      <td style="font-size:.84rem">${r.safe} / ${r.total}</td>
+      <td><div class="pct-track"><div class="pct-fill ${fillCls}" style="width:${r.pct}%"></div></div> <span style="font-size:.78rem;color:var(--muted)">${r.pct}%</span></td>
+      <td><span class="fit-badge ${fitCls}">${fitLabel}</span></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('disc-out').style.display = 'block';
+
+  // Load photos for top 10 lazily
+  if (getApiKey()) {
+    results.slice(0,10).forEach(async (r, i) => {
+      const photo = await fetchRestaurantPhoto(r.restaurant);
+      const el = document.getElementById(`dth-${i}`);
+      if (photo?.url && el) {
+        el.outerHTML = `<img class="disc-thumb" src="${photo.url}" alt="${esc(r.restaurant)}">`;
+      }
+    });
+  }
+}
+
+/* ── FEEDBACK ── */
+function renderStars() { document.querySelectorAll('.star').forEach(s => s.classList.toggle('lit', +s.dataset.v<=starRating)); }
+
+async function submitFeedback() {
+  const rest = document.getElementById('fb-rest').value.trim();
+  const dish = document.getElementById('fb-dish').value.trim();
+  if (!rest || !dish) { alert('Enter restaurant and dish name.'); return; }
+  loading(true, 'Saving review…');
+  await fetch('/api/feedback', {method:'POST',headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({restaurant:rest, dish, rating:starRating||3, review:document.getElementById('fb-review').value, symptoms:document.getElementById('fb-symptoms').value})});
+  loading(false);
+  ['fb-rest','fb-dish','fb-review','fb-symptoms'].forEach(id => document.getElementById(id).value='');
+  starRating=0; renderStars();
+  const ok = document.getElementById('fb-ok'); ok.style.display='block';
+  setTimeout(()=>ok.style.display='none',3000);
+}
+
+async function loadReviews() {
+  const rest = document.getElementById('fb-view').value.trim(); if (!rest) return;
+  loading(true, 'Loading reviews…');
+  const r    = await fetch(`/api/feedback/${encodeURIComponent(rest)}`);
+  const data = await r.json();
+  loading(false);
+
+  // show photo
+  const wrap = document.getElementById('fb-rest-photo-wrap');
+  wrap.style.display = 'block';
+  const photoEl = document.getElementById('fb-rest-photo');
+  const phEl    = wrap.querySelector('.photo-placeholder');
+  const attrEl  = document.getElementById('fb-photo-attr');
+  photoEl.style.display = 'none';
+  if (phEl) phEl.style.display = 'flex';
+  injectPhoto(rest, photoEl, phEl, attrEl);
+
+  if (data.avg_rating) {
+    document.getElementById('rv-avg-stars').innerHTML = 'Rating: '+ data.avg_rating.toFixed(1)+'/5';
+    document.getElementById('rv-count').textContent = data.total;
+    document.getElementById('rv-summary').style.display = 'block';
+  }
+  const el = document.getElementById('rv-list');
+  if (!data.feedback.length) { el.innerHTML = '<div class="empty">No reviews yet.</div>'; return; }
+  el.innerHTML = [...data.feedback].reverse().map(f => `
+    <div class="rv-card">
+      <div class="rv-top"><span><strong>${esc(f.dish)}</strong> · ${esc(f.username||'')}</span><span>${esc(f.timestamp)}</span></div>
+      <div class="rv-stars">${'★'.repeat(f.rating||3)}${'☆'.repeat(5-(f.rating||3))}</div>
+      <div class="rv-body">${esc(f.review)||'<em style="color:var(--muted)">No text</em>'}
+        ${f.symptoms?`<div class="rv-symptom">Symptoms: ${esc(f.symptoms)}</div>`:''}
+      </div>
+    </div>`).join('');
+}
+
+/* ── COMMUNITY ── */
+async function loadPosts() {
+  const r = await fetch('/api/community'); renderPosts((await r.json()).reverse());
+}
+
+function tagLbl(t) { return {ask:'Ask',tip:'Tip',alert:'Alert',general:'General'}[t]||t; }
+
+function renderPosts(posts) {
+  const feed = document.getElementById('posts-feed');
+  feed.innerHTML='<div class="card empty">No posts yet. Be the first!</div>';
+  feed.innerHTML = posts.map(p => `
+    <div class="post-card">
+      <div class="post-meta">
+        <div class="avatar" style="background:${hashColor(p.username)}">${esc(p.username[0]).toUpperCase()}</div>
+        <div class="post-user">${esc(p.username)}</div>
+        <span class="tag-pill tag-${p.tag}">${tagLbl(p.tag)}</span>
+        <span class="post-time">${esc(p.timestamp)}</span>
+      </div>
+      <div class="post-body">${esc(p.message)}</div>
+      ${p.replies.length?`<div class="replies">${p.replies.map(r=>`
+        <div class="reply-row">
+          <div class="reply-av">${esc(r.username[0]).toUpperCase()}</div>
+          <div><strong style="font-size:.8rem">${esc(r.username)}</strong>
+            <span style="color:var(--muted);font-size:.72rem"> · ${esc(r.timestamp)}</span>
+            <div>${esc(r.message)}</div>
+          </div>
+        </div>`).join('')}</div>`:''}
+      <div class="reply-form">
+        <input type="text" id="ru-${p.id}" placeholder="Name" style="max-width:110px" value="${esc(currentUser||'')}">
+        <input type="text" id="rm-${p.id}" placeholder="Write a reply…">
+        <button class="btn btn-outline btn-sm" onclick="submitReply('${p.id}')">↩ Reply</button>
+      </div>
+    </div>`).join('');
+}
+
+async function submitPost() {
+  const msg  = document.getElementById('com-msg').value.trim(); if (!msg) { alert('Write a message.'); return; }
+  const user = document.getElementById('com-user').value.trim() || currentUser || 'Anonymous';
+  const tag  = document.getElementById('com-tag').value;
+  await fetch('/api/community', {method:'POST',headers:{'Content-Type':'application/json'}, body:JSON.stringify({username:user,message:msg,tag})});
+  document.getElementById('com-msg').value=''; loadPosts();
+}
+
+async function submitReply(postId) {
+  const user = document.getElementById(`ru-${postId}`).value.trim() || currentUser || 'Anonymous';
+  const msg  = document.getElementById(`rm-${postId}`).value.trim(); if (!msg) return;
+  await fetch(`/api/community/${postId}/reply`, {method:'POST',headers:{'Content-Type':'application/json'}, body:JSON.stringify({username:user,message:msg})});
+  loadPosts();
+}
+
+
+
+/* ── BANNER ── */
+function setBanner(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const url = URL.createObjectURL(file);
+  const img = document.getElementById('hero-img'), vid = document.getElementById('hero-vid');
+  if (file.type.startsWith('video')) { img.style.display='none'; vid.src=url; vid.style.display='block'; }
+  else { vid.style.display='none'; img.src=url; img.style.display='block'; }
+}
+
+/* ── STARS ── */
+function renderStars() { document.querySelectorAll('.star').forEach(s => s.classList.toggle('lit', +s.dataset.v<=starRating)); }
+
+/* ── HAMBURGER MENU ── */
+const hamburger = document.getElementById('hamburger-menu');
+const dropdown = document.getElementById('menu-dropdown');
+if (hamburger) {
+  hamburger.addEventListener('click', () => {
+    dropdown.classList.toggle('show');
+  });
+  document.addEventListener('click', (e) => {
+    if (!hamburger.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.remove('show');
+    }
+  });
+}
+
+function goToAbout() { window.location.href = '/about'; }
+
+// Handle modal from URL
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('modal') === 'signin') {
+  setTimeout(() => openModal(), 100);
+} else if (urlParams.get('modal') === 'register') {
+  setTimeout(() => { openModal(); switchAuthTab('register'); }, 100);
+}
+
+init();
+</script>
+</body>
+</html>
