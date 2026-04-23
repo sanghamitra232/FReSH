@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About FReSH – Our Story</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -46,7 +46,7 @@ body {
   opacity:.4; pointer-events:none;
 }
 .hero-content { position:relative; z-index:2; text-align:center; color:#fff; padding:3rem 1rem; }
-.hero-eyebrow { font-size:0.9rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:.75rem; animation:fadeUp .7s ease both; }
+.hero-eyebrow { font-family:'Montserrat'; font-size:2.0rem; font-weight:700; color:#ebeae7; margin-bottom:.75rem; animation:fadeUp .7s ease both; text-transform:none; letter-spacing:0; }
 .hero-title {
   font-family:'Playfair Display', serif; font-size:clamp(3rem,10vw,6rem); font-weight:900;
   line-height:.95; letter-spacing:-.02em;
@@ -55,7 +55,7 @@ body {
 .hero-title .color-green { color: #16a34a; }
 .hero-title .color-blue { color: #2563eb; }
 .hero-title .color-red { color: #dc2626; }
-.hero-sub { font-size:clamp(.9rem,2vw,1.1rem); color:rgba(255,255,255,.7); margin-top:1rem; letter-spacing:.04em; animation:fadeUp .7s .2s ease both; max-width:700px; }
+.hero-subtitle { font-family:'Caveat', cursive; font-size:clamp(1.5rem,4vw,2.0rem); font-weight:700; font-style:italic; color:#fbbf24; line-height:1.2; animation:fadeUp .7s .2s ease both; margin-top:.5rem; }
 
 /* HAMBURGER MENU */
 .hamburger {
@@ -223,11 +223,10 @@ body {
     <div class="menu-item" onclick="openRegister()">Register</div>
     <div class="menu-item" onclick="useAnonymously()">Use Anonymously</div>
   </div>
-  
   <div class="hero-content">
     <div class="hero-eyebrow">We Are In Jalandhar!</div>
     <h1 class="hero-title"><span class="color-green">FR</span><span class="color-blue">e</span><span class="color-red">SH</span></h1>
-    <p class="hero-sub" style="font-size:0.8rem; font-style:italic; font-weight:400; margin-top:0.5rem; color:rgba(255,255,255,.6);">No compromises on your plate</p>
+    <h2 class="hero-subtitle">No Compromises on Your Plate.</h2>
   </div>
 </section>
 
@@ -244,7 +243,7 @@ body {
     </div>
     
     <div class="about-text">
-      <p>While packaged foods are required to clearly disclose allergens and ingredient information, enabling consumers to make safe and informed choices, online food delivery platforms have not maintained this standard, often leaving users uncertain about the contents of their meals. Recognizing this critical gap, two B.Tech. Food Technology students from Lovely Professional University, Sanghamitra and Randeep, developed an innovative concept that introduces ingredient-level transparency and customization into the digital ordering experience, allowing users to seamlessly filter out allergens, sensitivities, or unwanted ingredients; by leveraging their technical expertise and strong foundation in food science, they aim to redefine online food ordering as a safer, more personalized, and trust-driven system.</p>
+      <p>While packaged foods are required to clearly disclose allergens and ingredient information, enabling consumers to make safe and informed choices, online food delivery platforms have not maintained this standard, often leaving users uncertain about the contents of their meals. Recognizing this critical gap, two B.Tech. Food Technology students from Lovely Professional University, Sanghamitra and Randeep, developed an innovative concept that introduces ingredient-level transparency and customization into the digital ordering experience, allowing users to seamlessly filter out allergens, sensitivities, or even unwanted ingredients; by leveraging their technical expertise and strong foundation in food science, they aim to redefine online food ordering as a safer, more personalized, and trust-driven system.</p>
     </div>
     
     <div class="about-image">
@@ -252,7 +251,6 @@ body {
       <div class="founder-label">Randeep Singh<br>Co-Founder</div>
     </div>
   </div>
-  
   <a href="/" class="enter-btn">Enter FReSH</a>
 </section>
 
@@ -261,18 +259,18 @@ body {
   <div class="contributors-header">
     <h3>Our Contributors</h3>
   </div>
-  
   <div class="contributors-grid">
     <!-- Dr. Piyush Kashyap -->
     <div class="contributor-card">
-      <div class="contributor-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; font-weight: bold;">PK</div>
+      <div class="contributor-image">
+        <img src="https://i.postimg.cc/T25YpPNf/piyush-sir.jpg" alt="Dr. Piyush Kashyap" onerror="this.src='https://via.placeholder.com/280x280?text=Dr.+Piyush'">
+      </div>
       <div class="contributor-info">
         <h4>Dr. Piyush Kashyap</h4>
         <div class="contributor-role">Mentor</div>
         <a href="https://www.linkedin.com/in/piyush-kashyap-841956b9" target="_blank" class="contributor-link">LinkedIn</a>
       </div>
     </div>
-    
     <!-- Subhranil Mandal -->
     <div class="contributor-card">
       <div class="contributor-image">

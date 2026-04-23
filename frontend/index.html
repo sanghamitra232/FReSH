@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FReSH – Food Recommendation based on Sensitivities & Health</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -64,7 +64,7 @@ body {
   object-fit:cover; opacity:.35; display:none; z-index:0;
 }
 .hero-content { position:relative; z-index:2; text-align:center; color:#fff; padding:2rem 1rem 1.5rem; }
-.hero-eyebrow { font-size:1.00rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:.75rem; animation:fadeUp .7s ease both; }
+.hero-eyebrow { font-family:'Montserrat'; font-size:2.0rem; font-weight:700; color:#eeeeee; margin-bottom:.75rem; animation:fadeUp .7s ease both; text-transform:none; letter-spacing:0; }
 .hero-title {
   font-family:'Playfair Display', serif; font-size:clamp(5rem,14vw,9rem); font-weight:900;
   line-height:.95; letter-spacing:-.02em;
@@ -73,6 +73,7 @@ body {
 .hero-title .color-green { color: #16a34a; }
 .hero-title .color-blue { color: #2563eb; }
 .hero-title .color-red { color: #dc2626; }
+.hero-subtitle { font-family:'Caveat', cursive; font-size:clamp(1.5rem,4vw,2.5rem); font-weight:700; font-style:italic; color:#fbbf24; line-height:1.2; animation:fadeUp .7s .2s ease both; margin-top:.5rem; }
 .hero-sub { font-size:clamp(.78rem,2vw,.92rem); color:rgba(255,255,255,.55); margin-top:.8rem; letter-spacing:.04em; animation:fadeUp .7s .2s ease both; }
 .hero-stats { display:flex; gap:2rem; justify-content:center; margin-top:1.5rem; animation:fadeUp .7s .3s ease both; }
 .hero-stat { text-align:center; }
@@ -260,10 +261,12 @@ textarea { resize:vertical; min-height:72px; }
 .dish-scroll::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
 
 /* ── DISH CARD ── */
-.dish-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm); padding:.7rem .9rem; margin-bottom:.5rem; border-left:3px solid transparent; transition:box-shadow .15s, transform .15s; animation:fadeUp .25s ease both; }
+.dish-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm); padding:.7rem .9rem; margin-bottom:.5rem; border-left:3px solid transparent; transition:box-shadow .15s, transform .15s, background-color .2s, border-color .2s; animation:fadeUp .25s ease both; cursor:pointer; }
 .dish-card:hover { box-shadow:var(--sh-md); transform:translateX(2px); }
 .dish-card.safe    { border-left-color:var(--green); }
 .dish-card.blocked { border-left-color:var(--red); }
+.dish-card.selected-dish { background-color:#c8f7c5; border:2px solid #2e7d32; border-left:3px solid #2e7d32; color:#000; }
+.dish-card.selected-dish * { color:#000; }
 .dc-top { display:flex; justify-content:space-between; align-items:flex-start; gap:.4rem; }
 .dc-name { font-weight:700; font-size:.88rem; line-height:1.3; }
 .cat-badge { display:inline-flex; align-items:center; gap:.2rem; padding:.12rem .5rem; border-radius:20px; font-size:.68rem; font-weight:700; white-space:nowrap; }
@@ -374,6 +377,25 @@ textarea { resize:vertical; min-height:72px; }
 @keyframes fadeUp   { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 @keyframes slideUp  { from { transform:translateY(12px); opacity:0;  } to { transform:translateY(0); opacity:1; } }
 .empty { text-align:center; color:var(--muted); padding:2rem; font-size:.88rem; }
+
+/* ── DISH SELECTION MODAL ── */
+#dish-selection-overlay { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:700; display:none; align-items:center; justify-content:center; }
+#dish-selection-overlay.show { display:flex; }
+#dish-selection-modal { background:var(--surface); border-radius:var(--r); box-shadow:var(--sh-lg); max-width:500px; width:90%; padding:1.75rem; animation:fadeUp .3s ease; }
+.modal-title { font-size:1.4rem; font-weight:700; margin-bottom:1.5rem; color:var(--ink); }
+.modal-options { display:flex; flex-direction:column; gap:.75rem; margin-bottom:1rem; }
+.option-btn { padding:.85rem 1rem; border:2px solid var(--border); background:var(--surface); border-radius:8px; cursor:pointer; font-size:.95rem; font-weight:600; color:var(--ink); transition:all .2s ease; text-align:center; }
+.option-btn:hover { border-color:var(--green); background:rgba(22,163,74,.08); }
+.sub-options { display:flex; flex-direction:column; gap:.75rem; margin-top:1.25rem; }
+.sub-title { font-size:.9rem; font-weight:700; color:var(--ink); margin-bottom:.75rem; }
+.platform-btn { padding:.7rem .9rem; background:var(--lift); border:1px solid var(--border); border-radius:6px; cursor:pointer; font-size:.88rem; font-weight:600; color:var(--ink); transition:all .2s ease; }
+.platform-btn:hover { background:var(--green); color:#fff; border-color:var(--green); }
+.modal-back-btn { padding:.6rem .85rem; background:var(--border); border:none; border-radius:6px; cursor:pointer; font-size:.8rem; font-weight:600; color:var(--ink); margin-top:1rem; width:100%; }
+.modal-back-btn:hover { background:var(--muted); }
+#proceed-btn:disabled { background:#d1d5db; color:#6b7280; cursor:not-allowed; border-color:#d1d5db; opacity:0.7; }
+#proceed-btn:disabled:hover { background:#d1d5db; box-shadow:none; transform:none; }
+#proceed-btn:not(:disabled) { background:var(--green); }
+#proceed-btn:not(:disabled):hover { background:#15803d; }
 </style>
 </head>
 <body>
@@ -421,11 +443,10 @@ textarea { resize:vertical; min-height:72px; }
   <img id="hero-img" alt="">
   <video id="hero-vid" autoplay loop muted playsinline style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.35; z-index:0; display:none;"></video>
   <script>
-    // Set background food video
     document.addEventListener('DOMContentLoaded', () => {
       const vid = document.getElementById('hero-vid');
       if (vid) {
-        vid.innerHTML = '<source src="/static/hero-video.mp4" type="video/mp4">';
+        vid.innerHTML = '<source src="/static/131066-749689372_medium.mp4" type="video/mp4">';
         vid.style.display = 'block';
       }
     });
@@ -449,8 +470,8 @@ textarea { resize:vertical; min-height:72px; }
   </div>
   <div class="hero-content">
     <div class="hero-eyebrow">We Are In Jalandhar!</div>
-    <h1 class="hero-title"><span class="color-green">FR</span><span class="color-blue">e</span><span class="color-red">SH</span> - No Compromises on Your Plate.</h1>
-    <p class="hero-sub">Food Recommendation based on Sensitivities &amp; Health</p>
+    <h1 class="hero-title"><span class="color-green">FR</span><span class="color-blue">e</span><span class="color-red">SH</span></h1>
+    <h2 class="hero-subtitle">No Compromises on Your Plate.</h2>
     <div class="hero-stats">
       <div class="hero-stat"><strong>2,868</strong><span>Dishes</span></div>
       <div class="hero-stat"><strong>52</strong><span>Restaurants</span></div>
@@ -510,6 +531,10 @@ textarea { resize:vertical; min-height:72px; }
               <div class="res-head blocked">BLOCKED <span id="blocked-cnt"></span></div>
               <div class="dish-scroll" id="blocked-list"></div>
             </div>
+          </div>
+          <div style="margin-top:1.25rem;display:flex;gap:.75rem;justify-content:flex-end">
+            <button class="btn btn-outline" onclick="document.getElementById('results-box').style.display='none'">Clear</button>
+            <button id="proceed-btn" class="btn btn-primary" onclick="proceedWithSelection()" disabled>Proceed with Selection</button>
           </div>
         </div>
         <div class="card placeholder" id="filter-ph">
@@ -962,6 +987,24 @@ function renderDishList(id, items, cls) {
       ${d.reason ? `<div class="dc-block-reason">${esc(d.reason)}</div>` : ''}
     </div>`;
   }).join('');
+  // Add click event listeners to all dish cards for selection toggle
+  document.querySelectorAll(`#${id} .dish-card`).forEach(card => {
+    card.addEventListener('click', function(e) {
+      e.stopPropagation();
+      this.classList.toggle('selected-dish');
+      updateProceedButtonState();
+    });
+  });
+}
+
+function updateProceedButtonState() {
+  const hasSelection = document.querySelectorAll('.dish-card.selected-dish').length > 0;
+  const btn = document.getElementById('proceed-btn');
+  if (hasSelection) {
+    btn.disabled = false;
+  } else {
+    btn.disabled = true;
+  }
 }
 
 /* ── DISCOVER ── */
@@ -1136,6 +1179,73 @@ if (hamburger) {
 
 function goToAbout() { window.location.href = '/about'; }
 
+/* ── DISH SELECTION FLOW ── */
+let selectedDishes = [];
+
+function proceedWithSelection() {
+  const selected = document.querySelectorAll('#safe-list .dish-card.selected-dish, #blocked-list .dish-card.selected-dish');
+  if (selected.length === 0) {
+    alert('Please select at least one dish');
+    return;
+  }
+  selectedDishes = Array.from(selected).map(card => {
+    const nameEl = card.querySelector('.dc-name');
+    return nameEl ? nameEl.textContent.trim() : 'Unknown';
+  });
+  openDishSelectionModal();
+}
+
+function openDishSelectionModal() {
+  document.getElementById('dish-selection-overlay').classList.add('show');
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-title">Choose your option</div>
+    <div class="modal-options">
+      <button class="option-btn" onclick="showDeliveryOptions()">🛵 Delivery</button>
+      <button class="option-btn" onclick="showDineInOptions()">🍽️ Dine-in</button>
+    </div>
+  `;
+}
+
+function showDeliveryOptions() {
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-title">Delivery Platforms</div>
+    <div class="sub-options">
+      <button class="platform-btn" onclick="redirectToExternal('zomato')">🍕 Zomato</button>
+      <button class="platform-btn" onclick="redirectToExternal('swiggy-delivery')">🛵 Swiggy</button>
+    </div>
+    <button class="modal-back-btn" onclick="openDishSelectionModal()">← Back</button>
+  `;
+}
+
+function showDineInOptions() {
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-title">Dine-in Platforms</div>
+    <div class="sub-options">
+      <button class="platform-btn" onclick="redirectToExternal('swiggy-dineout')">🍽️ Swiggy Dineout</button>
+      <button class="platform-btn" onclick="redirectToExternal('eazydiner')">🎫 EazyDiner</button>
+    </div>
+    <button class="modal-back-btn" onclick="openDishSelectionModal()">← Back</button>
+  `;
+}
+
+function redirectToExternal(platform) {
+  const platforms = {
+    'zomato': 'https://www.zomato.com/',
+    'swiggy-delivery': 'https://www.swiggy.com/city/jalandhar/order-online',
+    'swiggy-dineout': 'https://www.swiggy.com/city/jalandhar',
+    'eazydiner': 'https://www.eazydiner.com/'
+  };
+  const url = platforms[platform];
+  if (url) {
+    window.open(url, '_blank');
+  }
+}
+
+function closeDishSelectionModal() {
+  document.getElementById('dish-selection-overlay').classList.remove('show');
+  selectedDishes = [];
+}
+
 // Handle modal from URL
 const urlParams = new URLSearchParams(window.location.search);
 if (urlParams.get('modal') === 'signin') {
@@ -1146,5 +1256,13 @@ if (urlParams.get('modal') === 'signin') {
 
 init();
 </script>
+
+<!-- DISH SELECTION MODAL -->
+<div id="dish-selection-overlay" onclick="this.classList.contains('show') && closeDishSelectionModal()">
+  <div id="dish-selection-modal" onclick="event.stopPropagation()">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
 </body>
 </html>
