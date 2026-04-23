@@ -40,6 +40,10 @@ body {
   background: #060d06; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
+#hero-vid {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0; display: none;
+}
 #hero::before {
   content:''; position:absolute; inset:0; z-index:1;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
@@ -213,6 +217,7 @@ body {
 
 <!-- HERO -->
 <section id="hero">
+  <video id="hero-vid" autoplay muted loop></video>
   <div class="hamburger" id="hamburger-about">
     <span></span>
     <span></span>
@@ -336,6 +341,15 @@ function openRegister() {
 function useAnonymously() {
   window.location.href = '/';
 }
+
+// Load hero video
+document.addEventListener('DOMContentLoaded', () => {
+  const vid = document.getElementById('hero-vid');
+  if (vid) {
+    vid.innerHTML = '<source src="/static/131066-749689372_medium.mp4" type="video/mp4">';
+    vid.style.display = 'block';
+  }
+});
 </script>
 </body>
 </html>
