@@ -506,12 +506,12 @@ textarea { resize:vertical; min-height:72px; }
     <div class="two-col">
       <div class="card">
         <div class="card-head">Dietary Profile</div>
-        <div class="field"><label>Your Name</label><input type="text" id="profile-name" placeholder="e.g. Piyush Kashyap" maxlength="30"></div>
+        <div class="field"><label>Your Name</label><input type="text" id="profile-name" maxlength="30"></div>
         <div class="field"><label>Allergies &amp; Intolerances</label><div class="chips" id="allergy-chips"></div></div>
         <div class="field"><label>Medical / Lifestyle Diet</label><div class="chips" id="medical-chips"></div></div>
         <div class="field"><label>Religious Preference</label><div class="chips" id="religious-chips"></div></div>
-        <div class="field"><label>Personal Dislikes</label><input type="text" id="dislikes" placeholder="e.g. mushroom, bitter gourd"></div>
-        <div class="field"><label>Filter by Restaurant (optional)</label><input type="text" id="rest-filter" list="rest-dl" placeholder="Any restaurant…"><datalist id="rest-dl"></datalist></div>
+        <div class="field"><label>Personal Dislikes</label><input type="text" id="dislikes"></div>
+        <div class="field"><label>Filter by Restaurant (optional)</label><input type="text" id="rest-filter" list="rest-dl"><datalist id="rest-dl"></datalist></div>
         <button class="btn btn-primary" onclick="runFilter()">Find Safe Dishes</button>
       </div>
       <div>

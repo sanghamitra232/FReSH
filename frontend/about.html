@@ -94,6 +94,49 @@ body {
 .about-section {
   max-width: 1200px; margin: 0 auto; padding: 4rem 1.5rem;
 }
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--ink2);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+.dish-search {
+  margin: 1rem 0 1.2rem 0;
+}
+
+.dish-search label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink2);
+  margin-bottom: 0.4rem;
+}
+
+.dish-search input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.dish-search input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(22,163,74,0.15);
+}
 .about-header {
   text-align: center; margin-bottom: 3rem;
 }
@@ -315,19 +358,44 @@ body {
 </section>
 
 <script>
-// Hamburger menu toggle
-const hamburger = document.getElementById('hamburger-about');
-const dropdown = document.getElementById('menu-dropdown-about');
+document.addEventListener('DOMContentLoaded', () => {
 
-hamburger.addEventListener('click', () => {
-  dropdown.classList.toggle('show');
-});
+  // Hamburger menu toggle
+  const hamburger = document.getElementById('hamburger-about');
+  const dropdown = document.getElementById('menu-dropdown-about');
 
-document.addEventListener('click', (e) => {
-  if (!hamburger.contains(e.target) && !dropdown.contains(e.target)) {
-    dropdown.classList.remove('show');
+  hamburger.addEventListener('click', () => {
+    dropdown.classList.toggle('show');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!hamburger.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.remove('show');
+    }
+  });
+
+  // 🔍 DISH SEARCH FUNCTIONALITY
+  const input = document.getElementById('dishInput');
+  const dishes = document.querySelectorAll('.dish-card');
+
+  if (input) {
+    input.addEventListener('input', () => {
+      const value = input.value.toLowerCase();
+
+      dishes.forEach(dish => {
+        const text = dish.innerText.toLowerCase();
+
+        if (text.includes(value)) {
+          dish.style.display = 'block';
+        } else {
+          dish.style.display = 'none';
+        }
+      });
+    });
   }
+
 });
+</script>
 
 // Auth functions
 function openSignIn() {
